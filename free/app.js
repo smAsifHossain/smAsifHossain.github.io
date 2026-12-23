@@ -8,15 +8,31 @@ const back = document.querySelector('#back');
 const offerGrid = document.querySelector('#offers');
 const storageLabel = document.querySelector('#storage-label');
 const storageKey = `offer-desk:ultra:${postId}`;
-const windowMs = 24 * 60 * 60 * 1000;
+const minuteMs = 60 * 1000;
+const legacyWindowMs = 24 * 60 * minuteMs;
 const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 const external = '<span class="external" aria-hidden="true"></span>';
 let advanceTimer;
 let draft = '';
 let leftForProfile = false;
 
+function randomWindow(minHours = 12) {
+  const minMinutes = minHours * 60;
+  const maxMinutes = 36 * 60;
+  return (minMinutes + Math.floor(Math.random() * (maxMinutes - minMinutes + 1))) * minuteMs;
+}
+
 function fresh() {
-  return { startedAt: Date.now(), stage: 1, verified: false, visited: false, unlocked: false, opened: [] };
+  const startedAt = Date.now();
+  return {
+    startedAt,
+    expiresAt: startedAt + randomWindow(),
+    stage: 1,
+    verified: false,
+    visited: false,
+    unlocked: false,
+    opened: [],
+  };
 }
 
 function load() {
@@ -25,6 +41,11 @@ function load() {
     if (data && Number.isFinite(data.startedAt) && [1, 2, 3].includes(data.stage)
         && typeof data.verified === 'boolean' && typeof data.visited === 'boolean'
         && typeof data.unlocked === 'boolean' && Array.isArray(data.opened)) {
+      if (!Number.isFinite(data.expiresAt)) {
+        const legacyExpiry = data.startedAt + legacyWindowMs;
+        // Keep expired sessions expired and preserve time for visitors already in the flow.
+        data.expiresAt = legacyExpiry > Date.now() ? data.startedAt + randomWindow(24) : legacyExpiry;
+      }
       return data;
     }
   } catch {
@@ -44,7 +65,7 @@ function save() {
 let state = load();
 
 function remaining() {
-  return Math.min(windowMs, Math.max(0, state.startedAt + windowMs - Date.now()));
+  return Math.max(0, state.expiresAt - Date.now());
 }
 
 function validate(raw) {
@@ -163,7 +184,7 @@ function unlockedView() {
 function expiredView() {
   return `
     <h2 id="step-title" tabindex="-1">Your session ended</h2>
-    <p class="description">Start a new 24-hour window to go through the steps again.</p>
+    <p class="description">Start a new session to go through the steps again.</p>
     <button type="button" class="primary" id="restart">Start again ${arrow}</button>`;
 }
 
