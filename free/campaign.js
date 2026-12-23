@@ -1,7 +1,7 @@
 export const creator = '_smasif';
-export const postId = '2135620709627920508';
+export const postId = '2135818976399950267';
 export const profileUrl = `https://x.com/${creator}`;
-export const postUrl = `${profileUrl}/status/${postId}`;
+export const postUrl = `${profileUrl}/status/${postId}?a=td6kyn28J03S5eoyBn8&s=20`;
 
 export const offers = [
   {
