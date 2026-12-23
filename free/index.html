@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f3">
+  <meta name="description" content="Find official AI programs for open-source maintainers and students.">
+  <title>Ultra Offers · Offer Desk</title>
+  <link href="./styles.css" rel="stylesheet">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="./" aria-label="Offer Desk home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>offer<span>desk</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#programs">Programs</a>
+        <a href="#eligibility">Eligibility</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><i aria-hidden="true"></i> AI access programs</div>
+        <h1 id="page-title">Premium AI.<br><em>Apply for access.</em></h1>
+        <p class="lede">Explore official programs from Anthropic, OpenAI, and Google for open-source contributors and students.</p>
+        <div class="providers" aria-label="Providers">
+          <span><i class="glyph glyph-claude" aria-hidden="true"></i>Anthropic</span>
+          <span><i class="glyph glyph-codex" aria-hidden="true"></i>OpenAI</span>
+          <span><i class="glyph glyph-gemini" aria-hidden="true"></i>Google</span>
+        </div>
+      </div>
+      <section class="wizard" id="access" aria-labelledby="step-title">
+        <div class="wizard-top">
+          <span class="wizard-label">APPLICATION ACCESS</span>
+          <div class="clock" title="Time left in this browser’s progress window">
+            <span class="clock-face" aria-hidden="true"></span>
+            <span id="clock-readout" aria-label="Time left in this browser’s progress window">24:00:00</span>
+          </div>
+        </div>
+        <div class="wizard-main">
+          <div class="steps" id="steps" aria-label="Steps completed">
+            <span>Post</span><span>Creator</span><span>Programs</span>
+          </div>
+          <div id="step">
+            <h2 id="step-title">Paste the post link</h2>
+            <p class="description">Loading the application steps…</p>
+          </div>
+          <noscript><p>Enable JavaScript to use the access steps.</p></noscript>
+        </div>
+        <div class="wizard-bottom">
+          <button type="button" id="back" class="quiet" hidden><span aria-hidden="true">←</span> Back</button>
+          <span id="storage-label">Progress saved on this device</span>
+        </div>
+      </section>
+    </section>
+
+    <section class="programs" id="programs" aria-labelledby="programs-title">
+      <div class="section-heading">
+        <h2 id="programs-title">Explore the programs</h2>
+        <p>Apply or check eligibility on the provider’s website.</p>
+      </div>
+      <div class="offer-grid" id="offers"></div>
+    </section>
+
+    <section class="faq" id="eligibility" aria-labelledby="faq-title">
+      <h2 id="faq-title">Eligibility &amp; fees</h2>
+      <div>
+        <details>
+          <summary>Who can apply for the open-source programs?</summary>
+          <p>Anthropic considers eligible open-source maintainers and contributors. OpenAI reviews applications from maintainers of active open-source projects. See each application for its current criteria.</p>
+        </details>
+        <details>
+          <summary>Are student offers available everywhere?</summary>
+          <p>Google’s student offers vary by location. Check the Google program page for current availability in your region.</p>
+        </details>
+        <details>
+          <summary>Where do I apply and review terms?</summary>
+          <p>Each link opens an official provider page. The provider handles eligibility, approvals, offer duration, and any billing terms. Review those terms before signing up.</p>
+        </details>
+        <details>
+          <summary>What does the timer track?</summary>
+          <p>The timer shows the time left in your 24-hour session on this browser. The provider pages have their own application dates and rules.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Offer Desk <span aria-hidden="true">·</span> Independent program guide</span>
+    <a id="footer-creator" target="_blank" rel="noopener"></a>
+  </footer>
+</body>
+</html>
