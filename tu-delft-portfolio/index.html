@@ -9,56 +9,64 @@
 <style>
 :root {
   color-scheme: light;
-  --ink: #182737;
-  --muted: #43586a;
-  --line: #ccd9e3;
+  --ink: #16283a;
+  --muted: #435668;
+  --line: #d4e0e8;
   --paper: #fff;
-  --light: #eef4f8;
+  --light: #eaf2f8;
   --navy: #132b40;
   --link: #174f7a;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.62 system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.57 system-ui, sans-serif; }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .15em; }
 a:focus-visible, .table-wrap:focus-visible { outline: .18rem solid #176bb0; outline-offset: .16rem; }
-.wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
-header { background: var(--navy); color: white; padding: clamp(2.5rem, 7vw, 5.5rem) 0 2.4rem; }
-header h1 { margin: 0; font: 600 clamp(2.5rem, 6vw, 4.75rem)/1.07 Georgia, serif; letter-spacing: -.045em; }
-header p { margin: .7rem 0 0; color: #d4e6f2; font-size: clamp(1rem, 2.5vw, 1.25rem); }
-nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .45rem; margin-top: 1.7rem; }
+.wrap { width: min(100% - 3rem, 65rem); margin-inline: auto; }
+header { background: var(--navy); color: white; padding: clamp(2.1rem, 5vw, 3rem) 0 1.9rem; }
+header h1 { margin: 0; font: 600 clamp(2.25rem, 5vw, 3.7rem)/1.06 Georgia, serif; letter-spacing: -.04em; }
+header p { margin: .55rem 0 0; color: #d4e6f2; font-size: clamp(1rem, 2.5vw, 1.16rem); }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .4rem; margin-top: 1.25rem; }
 nav a { color: #fff; font-size: .92rem; }
-main { padding-block: .3rem 3.8rem; }
-section { padding-block: 2.55rem; border-bottom: 1px solid var(--line); scroll-margin-top: .7rem; }
+main { padding-block: .2rem 2.5rem; }
+section { padding-block: 1.85rem; border-bottom: 1px solid var(--line); scroll-margin-top: .7rem; }
 section:last-child { border: 0; }
-h2 { margin: 0 0 1rem; font: 600 clamp(1.8rem, 3vw, 2.35rem)/1.15 Georgia, serif; letter-spacing: -.025em; }
-p { max-width: 73ch; margin: 0 0 .85rem; }
+h2 { margin: 0 0 .85rem; font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.15 Georgia, serif; letter-spacing: -.02em; }
+p { max-width: 73ch; margin: 0 0 .72rem; }
 p:last-child { margin-bottom: 0; }
-dl { display: grid; grid-template-columns: min(15rem, 35%) 1fr; margin: 0; max-width: 54rem; }
-dt, dd { border-top: 1px solid var(--line); margin: 0; padding: .65rem 0; }
-dt { color: var(--muted); font-weight: 650; padding-right: 1rem; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .55rem; }
-table { width: 100%; min-width: 38rem; border-collapse: collapse; }
-th, td { padding: .85rem 1rem; text-align: left; vertical-align: top; }
-thead th { background: var(--light); font-size: .93rem; }
-thead th:first-child { width: 28%; }
-thead th:last-child { width: 21%; }
+dl { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1px; margin: 0; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden; background: var(--line); }
+.profile-item { background: #f6f9fc; padding: .7rem .95rem; }
+dt { color: var(--muted); font-size: .88rem; font-weight: 680; }
+dd { margin: .15rem 0 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .68rem .9rem; text-align: left; vertical-align: top; }
+thead th { background: var(--light); color: var(--ink); font-size: .92rem; }
+thead th:first-child { width: 29%; }
+thead th:last-child { width: 19%; }
 tbody th { font-weight: 650; }
 tbody th, tbody td { border-top: 1px solid var(--line); }
-.evidence { display: flex; flex-wrap: wrap; column-gap: .8rem; row-gap: .15rem; }
-@media(max-width: 36rem) {
+tbody tr:nth-child(even) { background: #f7fafc; }
+.evidence { display: flex; flex-wrap: wrap; column-gap: .7rem; row-gap: .3rem; }
+.evidence a { font-weight: 620; }
+@media(max-width: 39rem) {
   .wrap { width: calc(100% - 2rem); }
-  section { padding-block: 2rem; }
+  section { padding-block: 1.5rem; }
   dl { grid-template-columns: 1fr; }
-  dt { padding-bottom: .1rem; }
-  dd { border: 0; padding-top: 0; }
+  .table-wrap { border: 0; overflow: visible; }
+  table, tbody, tr, th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { margin-bottom: .55rem; border: 1px solid var(--line); border-radius: .45rem; }
+  tbody tr:last-child { margin-bottom: 0; }
+  tbody th { background: var(--light); border: 0; border-radius: .4rem .4rem 0 0; }
+  tbody td { border: 0; padding-top: .5rem; }
+  tbody td:last-child { padding-top: .15rem; }
 }
 @media print {
-  header { padding: 1rem 0; background: white; color: var(--ink); }
+  header { padding: .7rem 0; background: white; color: var(--ink); }
   header p { color: var(--muted); }
   nav { display: none; }
-  section { padding-block: 1rem; }
-  table { min-width: 0; }
+  section { padding-block: .8rem; }
   th, td { padding: .35rem; }
   tr { break-inside: avoid; }
 }
@@ -68,7 +76,7 @@ tbody th, tbody td { border-top: 1px solid var(--line); }
 <header>
   <div class="wrap">
     <h1>S M Asif Hossain</h1>
-    <p>Research portfolio for the TU Delft PhD in Multi-Agent Systems for Human-Building Coordination</p>
+    <p>TU Delft PhD application · Multi-Agent Systems for Human-Building Coordination</p>
     <nav aria-label="Portfolio sections">
       <a href="#profile">Profile</a>
       <a href="#motivation">Motivation</a>
@@ -82,39 +90,38 @@ tbody th, tbody td { border-top: 1px solid var(--line); }
   <section id="profile">
     <h2>Profile</h2>
     <dl>
-      <dt>Master’s degree</dt><dd>Master of Science in Computer Science, 2026</dd>
-      <dt>University</dt><dd>Wichita State University, USA</dd>
-      <dt>Thesis title</dt><dd>Artificial Intelligence for Healthcare<br>Deep Learning Approaches to Medical Imaging and Physiological Signal Analysis</dd>
-      <dt>Earliest start</dt><dd>As soon as possible, by agreement</dd>
+      <div class="profile-item"><dt>Master’s degree</dt><dd>MSc in Computer Science, 2026</dd></div>
+      <div class="profile-item"><dt>University</dt><dd>Wichita State University, USA</dd></div>
+      <div class="profile-item"><dt>Thesis title</dt><dd>Artificial Intelligence for Healthcare<br>Deep Learning Approaches to Medical Imaging and Physiological Signal Analysis</dd></div>
+      <div class="profile-item"><dt>Earliest start</dt><dd>As soon as possible, by agreement</dd></div>
     </dl>
   </section>
   <section id="motivation">
     <h2>Motivation</h2>
-    <p>I am interested in how building agents can make decisions with occupants when a single action affects several rooms. Adjusting ventilation for a crowded meeting room can change the conditions in a neighboring office. The agents may have incomplete occupancy data and may hear from only some of the people affected. I want to bring my experience building construction software and designing interfaces for reviewing AI decisions to this problem.</p>
-    <p>Prior work has used <a href="https://doi.org/10.1016/j.buildenv.2022.109090">digital twins to guide when to ask for thermal comfort feedback</a>. I would test whether agents can ask occupants for feedback when an answer could change a shared control decision. In simulation, I would compare this approach with scheduled requests and prompts based on uncertainty about comfort preferences. The comparison would track discomfort in each room, energy use, and how often occupants are interrupted.</p>
+    <p>Two rooms can share a ventilation system and still have different needs. A packed meeting room may need more fresh air while the room next door already feels cold. I want to study how building agents weigh those needs when sensors and occupant feedback give them only part of the picture.</p>
+    <p>Prior work has used <a href="https://doi.org/10.1016/j.buildenv.2022.109090">digital twins to guide comfort surveys</a>. I would test whether agents can ask for feedback only when an answer could change a shared setting. In simulation, I would compare this with scheduled and uncertainty-based requests, tracking discomfort by room, energy use, and how often occupants are interrupted.</p>
   </section>
   <section id="skills">
     <h2>Technical skills</h2>
-    <div class="table-wrap" role="region" aria-label="Technical skills" tabindex="0"><table><thead><tr><th scope="col">Language, framework or tool</th><th scope="col">Past project</th><th scope="col">Evidence</th></tr></thead><tbody><tr><th scope="row">Python and PyTorch</th><td>NeuroLens AI, a multimodal MRI segmentation application.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Repository</a></span></td></tr>
-<tr><th scope="row">ONNX Runtime and FastAPI</th><td>SomniSignal, a deployed system for screening single-lead ECG recordings.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/somnisignal">Repository</a> <a href="https://smasifhossain.github.io/somnisignal/">Demo</a></span></td></tr>
-<tr><th scope="row">TypeScript and React</th><td>NeuroLens AI, including the web interface for uploading scans and viewing results.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Repository</a> <a href="https://smasifhossain.github.io/NeuroLensAI/">Demo</a></span></td></tr>
-<tr><th scope="row">Git and GitHub Actions</th><td>OpportunityBox, a web application for finding and tracking academic opportunities.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/opportunitybox">Repository</a></span></td></tr></tbody></table></div>
+    <div class="table-wrap" role="region" aria-label="Technical skills" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Language, framework or tool</th><th role="columnheader" scope="col">Past project</th><th role="columnheader" scope="col">Evidence</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Python and PyTorch</th><td role="cell" data-label="Past project">NeuroLens AI · Multimodal MRI segmentation</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Repository</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">ONNX Runtime and FastAPI</th><td role="cell" data-label="Past project">SomniSignal · Inference service for single-lead ECG</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://github.com/smAsifHossain/somnisignal">Repository</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">TypeScript and React</th><td role="cell" data-label="Past project">Bandwise · Writing assessment and feedback interface</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://github.com/smAsifHossain/bandwise-ielts">Repository</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Git and GitHub Actions</th><td role="cell" data-label="Past project">OpportunityBox · Development and deployment of an academic opportunity tracker</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://github.com/smAsifHossain/opportunitybox">Repository</a></span></td></tr></tbody></table></div>
   </section>
   <section id="fit">
     <h2>Experience and fit</h2>
-    <div class="table-wrap" role="region" aria-label="Experience and fit" tabindex="0"><table><thead><tr><th scope="col">Requirement or research activity</th><th scope="col">Experience and contribution</th><th scope="col">Evidence</th></tr></thead><tbody><tr><th scope="row">Coordinate agents with different roles</th><td>I co-developed and evaluated two ways for specialized language-model agents to share work, one sequential and one with a coordinator.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Paper</a></span></td></tr>
-<tr><th scope="row">Make recommendations traceable</th><td>I co-designed an approval interface that presents the user’s instruction, the proposed action, and links to the evidence the reviewer needs.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Paper</a></span></td></tr>
-<tr><th scope="row">Test whether models hold up when conditions change</th><td>I built CardioMeta and tested how its predictions changed when moving from national survey data to hospital records.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2607.15721v2">Paper</a></span></td></tr>
-<tr><th scope="row">Build and evaluate software prototypes</th><td>I built a web interface that checks uploaded MRI files and delivers segmentation results and reports from a deployed model.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Code</a> <a href="https://smasifhossain.github.io/NeuroLensAI/">Demo</a></span></td></tr>
-<tr><th scope="row">Work with built-environment data</th><td>I built an estimation tool using historical construction bids. I would extend my experience with construction data to building operations and simulation.</td><td>Industry work</td></tr></tbody></table></div>
+    <div class="table-wrap" role="region" aria-label="Experience and fit" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Requirement or research activity</th><th role="columnheader" scope="col">Experience and contribution</th><th role="columnheader" scope="col">Evidence</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Agent coordination</th><td role="cell" data-label="Experience and contribution">Agents responsible for comfort and energy must reconcile proposals. I tested two ways of organizing specialized agents, using sequential review and a coordinator.</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Multi-agent study</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Traceable recommendations</th><td role="cell" data-label="Experience and contribution">Occupants need to see what a proposed action would change. I co-designed an approval interface that connects the proposed action to the evidence behind it.</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Approval interface</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Evaluation under changing conditions</th><td role="cell" data-label="Experience and contribution">A model’s performance can change when it moves to a new setting. I tested a model trained on survey data against hospital records.</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://arxiv.org/abs/2607.15721v2">CardioMeta</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Software prototyping</th><td role="cell" data-label="Experience and contribution">Building operators need a prototype they can try. I deployed an inference service and built an interface for inspecting its outputs.</td><td role="cell" data-label="Evidence"><span class="evidence"><a href="https://smasifhossain.github.io/NeuroLensAI/">NeuroLens AI</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Building operations and simulation</th><td role="cell" data-label="Experience and contribution">A building model must represent physical constraints. My construction software work used historical bids for estimation. Building simulation is an area I would develop.</td><td role="cell" data-label="Evidence">Industry work</td></tr></tbody></table></div>
   </section>
   <section id="work">
     <h2>Selected work and code</h2>
-    <div class="table-wrap" role="region" aria-label="Selected work and code" tabindex="0"><table><thead><tr><th scope="col">Project or publication</th><th scope="col">Individual contribution</th><th scope="col">Link to work or code</th></tr></thead><tbody><tr><th scope="row">Multi-Agent LLM Defense Pipeline</th><td>I co-developed the sequential and coordinator-based agent designs and compared how the two systems performed.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Paper</a></span></td></tr>
-<tr><th scope="row">Cumulative Consent Ledger</th><td>I co-designed an interface that helps reviewers check how the consequences of an agent’s proposed action follow from earlier steps.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Paper</a></span></td></tr>
-<tr><th scope="row">CardioMeta</th><td>I built the prediction model, checked whether its probabilities matched observed disease rates, and evaluated it across survey and hospital data.</td><td><span class="evidence"><a href="https://arxiv.org/abs/2607.15721v2">Paper</a></span></td></tr>
-<tr><th scope="row">NeuroLens AI</th><td>I built and deployed the pipeline from MRI upload and input validation to segmentation overlays, volume measurements, and reports.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Code</a> <a href="https://smasifhossain.github.io/NeuroLensAI/">Demo</a></span></td></tr>
-<tr><th scope="row">SomniSignal</th><td>I built and deployed the ECG screening interface and integrated the inference model with ONNX Runtime.</td><td><span class="evidence"><a href="https://github.com/smAsifHossain/somnisignal">Code</a> <a href="https://smasifhossain.github.io/somnisignal/">Demo</a></span></td></tr></tbody></table></div>
+    <div class="table-wrap" role="region" aria-label="Selected work and code" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project or publication</th><th role="columnheader" scope="col">Individual contribution</th><th role="columnheader" scope="col">Work and code</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Multi-Agent LLM Defense Pipeline</th><td role="cell" data-label="Individual contribution">I helped define each agent’s review role and evaluate both pipeline designs against a baseline.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Paper</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cumulative Consent Ledger</th><td role="cell" data-label="Individual contribution">I co-designed the workflow that brings together the user’s instruction, the proposed action, and the relevant steps for approval.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Paper</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">NeuroLens AI</th><td role="cell" data-label="Individual contribution">I built the upload-to-report pipeline, from input validation to segmentation overlays and regional volume measurements.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Code</a> <a href="https://smasifhossain.github.io/NeuroLensAI/">Demo</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">SomniSignal</th><td role="cell" data-label="Individual contribution">I built the screening application and integrated the inference model with ONNX Runtime.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://github.com/smAsifHossain/somnisignal">Code</a> <a href="https://smasifhossain.github.io/somnisignal/">Demo</a></span></td></tr></tbody></table></div>
   </section>
 </main>
 </body>
