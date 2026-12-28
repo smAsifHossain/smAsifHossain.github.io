@@ -8,84 +8,169 @@
 <title>S M Asif Hossain | TU Delft Research Portfolio</title>
 <style>
 :root {
-  color-scheme: light;
-  --ink: #16283a;
-  --muted: #435668;
-  --line: #d4e0e8;
-  --paper: #fff;
-  --light: #eaf2f8;
-  --navy: #132b40;
-  --link: #174f7a;
+  color-scheme: dark;
+  --night: #0a101e;
+  --panel: #111b2d;
+  --surface: #152238;
+  --line: #293b55;
+  --ink: #f1f6ff;
+  --muted: #abbad0;
+  --cyan: #85e9f5;
+  --display: "Segoe UI", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.57 system-ui, sans-serif; }
-a { color: var(--link); text-underline-offset: .2em; }
+html { scroll-padding-top: 5.5rem; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1rem/1.62 var(--display); }
+a { color: var(--cyan); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .15em; }
-a:focus-visible, .table-wrap:focus-visible { outline: .18rem solid #176bb0; outline-offset: .16rem; }
-.wrap { width: min(100% - 3rem, 65rem); margin-inline: auto; }
-header { background: var(--navy); color: white; padding: clamp(2.1rem, 5vw, 3rem) 0 1.9rem; }
-header h1 { margin: 0; font: 600 clamp(2.25rem, 5vw, 3.7rem)/1.06 Georgia, serif; letter-spacing: -.04em; }
-header p { margin: .55rem 0 0; color: #d4e6f2; font-size: clamp(1rem, 2.5vw, 1.16rem); }
-nav { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .4rem; margin-top: 1.25rem; }
-nav a { color: #fff; font-size: .92rem; }
-main { padding-block: .2rem 2.5rem; }
-section { padding-block: 1.85rem; border-bottom: 1px solid var(--line); scroll-margin-top: .7rem; }
+a:focus-visible, .table-wrap:focus-visible { outline: .15rem solid var(--cyan); outline-offset: .15rem; }
+.wrap { width: min(100% - 3rem, 69rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 10; top: .7rem; left: .7rem; padding: .6rem .9rem; background: var(--panel); transform: translateY(-175%); }
+.skip:focus { transform: none; }
+.hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero::before {
+  position: absolute; content: ""; z-index: -1; inset: 0;
+  background:
+    radial-gradient(ellipse at 78% 27%, #236abba0, transparent 45%),
+    radial-gradient(ellipse at 89% 84%, #6150b36b, transparent 42%),
+    linear-gradient(105deg, #0d172b, #0c1528 65%, #111d35);
+}
+.hero-inner {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr);
+  align-items: center; gap: 3rem; min-height: 23rem; padding-block: 2.5rem;
+}
+.hero h1 {
+  margin: 0; max-width: 13ch;
+  font: 720 clamp(2.75rem, 6vw, 6rem)/.99 var(--display); letter-spacing: -.065em;
+}
+.hero p { margin: 1rem 0 0; color: #d6e6fc; max-width: 48ch; font-size: clamp(1rem, 2.4vw, 1.24rem); }
+.system-map {
+  position: relative; isolation: isolate; display: grid; justify-items: center;
+  align-content: center; gap: 1.45rem; min-height: 15rem; margin: 0; padding: 1.35rem .85rem;
+  border: 1px solid #688cb754; border-radius: 1.35rem; overflow: hidden;
+  background:
+    linear-gradient(90deg, #a0c4ff12 1px, transparent 1px),
+    linear-gradient(#a0c4ff12 1px, transparent 1px), #101c30b0;
+  background-size: 1.45rem 1.45rem;
+}
+.system-map::before {
+  content: ""; position: absolute; z-index: -1; inset: 9% 12%; border-radius: 50%;
+  background: radial-gradient(ellipse, #5ddaf73b, transparent 69%);
+}
+.map-inputs {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .48rem; width: 100%;
+}
+.map-input, .map-output {
+  border: 1px solid #73a7ca7f; border-radius: .55rem; padding: .38rem .58rem;
+  color: #e0ecff; background: #142541; font-size: .88rem; line-height: 1.4;
+}
+.map-output { position: relative; z-index: 1; padding: .6rem .85rem; border-color: #78e9f3; color: #b9f7ff; background: #102e41; font-weight: 650; }
+.map-lines { position: absolute; z-index: 0; width: 56%; height: 1.2rem; top: 50%; border: solid #72ddeb88; border-width: 0 1px 1px; }
+.map-lines::after { content: ""; position: absolute; height: 1.05rem; top: 100%; left: 50%; width: 1px; background: #72ddeb88; }
+.nav-shell {
+  position: sticky; z-index: 4; top: 0; border-bottom: 1px solid var(--line);
+  background: #0b1424ef; backdrop-filter: blur(14px);
+}
+nav { display: flex; gap: .4rem; overflow-x: auto; padding: .7rem 0; scrollbar-width: thin; }
+nav a { flex: 0 0 auto; padding: .4rem .72rem; border-radius: .44rem; color: #d9e6f8; text-decoration: none; font-size: .93rem; }
+nav a:hover, nav a[aria-current="location"] { color: var(--cyan); background: #183047; }
+main { padding-block: .25rem 3.5rem; }
+section { padding-block: 2.3rem; border-bottom: 1px solid var(--line); }
 section:last-child { border: 0; }
-h2 { margin: 0 0 .85rem; font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.15 Georgia, serif; letter-spacing: -.02em; }
-p { max-width: 73ch; margin: 0 0 .72rem; }
-p:last-child { margin-bottom: 0; }
-dl { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1px; margin: 0; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden; background: var(--line); }
-.profile-item { background: #f6f9fc; padding: .7rem .95rem; }
-dt { color: var(--muted); font-size: .88rem; font-weight: 680; }
-dd { margin: .15rem 0 0; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
+h2 { margin: 0 0 1rem; font: 670 clamp(1.6rem, 3.5vw, 2.2rem)/1.12 var(--display); letter-spacing: -.04em; }
+main p { max-width: 74ch; margin: 0 0 .82rem; color: #d2def0; }
+main p:last-child { margin-bottom: 0; }
+dl { display: grid; grid-template-columns: 1.45fr 1fr; gap: .65rem; margin: 0; }
+.profile-item { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--panel); }
+dt { color: var(--cyan); font-size: .9rem; font-weight: 660; }
+dd { margin: .15rem 0 0; color: #e8f1ff; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: .68rem .9rem; text-align: left; vertical-align: top; }
-thead th { background: var(--light); color: var(--ink); font-size: .92rem; }
+th, td { padding: .76rem .92rem; text-align: left; vertical-align: top; }
+thead th { background: var(--surface); color: #d2e4fe; font-size: .93rem; }
 thead th:first-child { width: 29%; }
 thead th:last-child { width: 19%; }
-tbody th { font-weight: 650; }
+tbody th { font-weight: 660; }
+tbody td { color: #d1def0; }
 tbody th, tbody td { border-top: 1px solid var(--line); }
-tbody tr:nth-child(even) { background: #f7fafc; }
-.evidence { display: flex; flex-wrap: wrap; column-gap: .7rem; row-gap: .3rem; }
-.evidence a { font-weight: 620; }
-@media(max-width: 39rem) {
+tbody tr:nth-child(even) { background: #0e182a; }
+tbody tr:hover { background: #16273a; }
+.publication-status { display: block; margin-top: .28rem; color: #a9c7e8; font-size: .86rem; font-weight: 500; line-height: 1.4; }
+.evidence { display: flex; flex-wrap: wrap; gap: .42rem; }
+.evidence a {
+  display: inline-block; padding: .12rem .48rem; border: 1px solid #71bccc57;
+  border-radius: .38rem; color: #9aeaf5; font-weight: 650; font-size: .9rem;
+}
+.evidence a:hover { background: #1b3c50; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-copy { animation: enter .66s ease-out both; }
+  .system-map { animation: enter .75s .06s ease-out both; }
+  .system-map::before { animation: illuminate 2s .3s ease-out both; }
+  section.enter { animation: enter .46s ease-out both; }
+  .evidence a, nav a, tbody tr { transition: background-color .18s ease, color .18s ease; }
+  @keyframes enter { from { opacity: .32; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes illuminate { from { opacity: .2; transform: scale(.84); } to { opacity: 1; transform: scale(1); } }
+}
+@media (max-width: 48rem) {
+  .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; padding-block: 2.2rem; }
+  .hero h1 { max-width: none; }
+  .system-map { min-height: 9.5rem; gap: 1.35rem; }
+}
+@media (max-width: 39rem) {
   .wrap { width: calc(100% - 2rem); }
-  section { padding-block: 1.5rem; }
+  section { padding-block: 1.7rem; }
   dl { grid-template-columns: 1fr; }
-  .table-wrap { border: 0; overflow: visible; }
+  .table-wrap { border: 0; overflow: visible; background: transparent; }
   table, tbody, tr, th, td { display: block; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  tbody tr { margin-bottom: .55rem; border: 1px solid var(--line); border-radius: .45rem; }
+  tbody tr { margin-bottom: .6rem; border: 1px solid var(--line); border-radius: .58rem; overflow: hidden; background: var(--panel); }
   tbody tr:last-child { margin-bottom: 0; }
-  tbody th { background: var(--light); border: 0; border-radius: .4rem .4rem 0 0; }
-  tbody td { border: 0; padding-top: .5rem; }
-  tbody td:last-child { padding-top: .15rem; }
+  tbody th { background: var(--surface); border: 0; }
+  tbody td { border: 0; padding-top: .55rem; }
+  tbody td:last-child { padding-top: .12rem; }
 }
 @media print {
-  header { padding: .7rem 0; background: white; color: var(--ink); }
-  header p { color: var(--muted); }
-  nav { display: none; }
-  section { padding-block: .8rem; }
+  :root { color-scheme: light; --ink: #172339; --muted: #37445a; --line: #c4cedb; --panel: #fff; --surface: #edf2f7; --cyan: #164472; }
+  body { color: var(--ink); background: white; }
+  .hero-inner { display: block; min-height: 0; padding: .8rem 0; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero p, main p, dd, tbody td, thead th, .publication-status { color: var(--ink); }
+  .hero::before, .nav-shell, .system-map, .skip { display: none; }
+  section { padding-block: .8rem; animation: none; }
+  tbody tr:nth-child(even) { background: white; }
+  .evidence a { color: var(--cyan); }
   th, td { padding: .35rem; }
   tr { break-inside: avoid; }
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>S M Asif Hossain</h1>
-    <p>TU Delft PhD application · Multi-Agent Systems for Human-Building Coordination</p>
-    <nav aria-label="Portfolio sections">
-      <a href="#profile">Profile</a>
-      <a href="#motivation">Motivation</a>
-      <a href="#skills">Technical skills</a>
-      <a href="#fit">Experience and fit</a>
-      <a href="#work">Selected work and code</a>
-    </nav>
+<a class="skip" href="#profile">Skip to portfolio</a>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>S M Asif Hossain</h1>
+      <p>TU Delft PhD application<br>Multi-Agent Systems for Human-Building Coordination</p>
+    </div>
+    <figure class="system-map" aria-hidden="true">
+      <div class="map-inputs">
+        <span class="map-input">Air quality</span><span class="map-input">Occupancy</span><span class="map-input">Energy</span>
+      </div>
+      <span class="map-lines"></span>
+      <span class="map-output">Shared building decisions</span>
+    </figure>
   </div>
 </header>
+<div class="nav-shell">
+  <nav class="wrap" aria-label="Portfolio sections">
+    <a href="#profile">Profile</a>
+    <a href="#motivation">Motivation</a>
+    <a href="#skills">Technical skills</a>
+    <a href="#fit">Experience and fit</a>
+    <a href="#work">Selected work and code</a>
+  </nav>
+</div>
 <main class="wrap">
   <section id="profile">
     <h2>Profile</h2>
@@ -119,13 +204,41 @@ tbody tr:nth-child(even) { background: #f7fafc; }
   <section id="work">
     <h2>Selected work and code</h2>
     <div class="table-wrap" role="region" aria-label="Selected work and code" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project or publication</th><th role="columnheader" scope="col">Individual contribution</th><th role="columnheader" scope="col">Work and code</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Multi-Agent LLM Defense Pipeline</th><td role="cell" data-label="Individual contribution">I helped define each agent’s review role and evaluate both pipeline designs against a baseline.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Paper</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Prompt Injection That Survives Recovery in LLM Agents<small class="publication-status">Accepted at AAAI 2027 Workshop</small></th><td role="cell" data-label="Individual contribution">I co-developed tests for agent recovery and an audit that checks which unintended changes remain after recovery.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2612.31782">Paper</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">NetInjectBench<small class="publication-status">Benchmark for tool-using language agents in network operations</small></th><td role="cell" data-label="Individual contribution">I co-authored a benchmark that evaluates whether agents used in network operations honor approval requirements and still complete legitimate tasks.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=ZsVpCcwAAAAJ&amp;citation_for_view=ZsVpCcwAAAAJ:TQgYirikUcIC">Google Scholar</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">Cumulative Consent Ledger</th><td role="cell" data-label="Individual contribution">I co-designed the workflow that brings together the user’s instruction, the proposed action, and the relevant steps for approval.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Paper</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">CAPTURE</th><td role="cell" data-label="Individual contribution">I co-developed a memory system that tracks changes in user preferences and asks for clarification when new information conflicts with what the agent remembers.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2609.02265">Paper</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">EvidentialRAG</th><td role="cell" data-label="Individual contribution">I helped build a system that checks whether retrieved passages support the same claim. When sources disagree, it can flag the conflict or withhold an answer.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2607.10491">Paper</a></span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">InfiltrNet</th><td role="cell" data-label="Individual contribution">I built a model that combines MRI sequences to estimate three risk zones around visible glioma margins, using labels derived from existing tumor annotations.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2605.02230">Paper</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">NeuroLens AI</th><td role="cell" data-label="Individual contribution">I built the upload-to-report pipeline, from input validation to segmentation overlays and regional volume measurements.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://github.com/smAsifHossain/NeuroLensAI">Code</a> <a href="https://smasifhossain.github.io/NeuroLensAI/">Demo</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">SomniSignal</th><td role="cell" data-label="Individual contribution">I built the screening application and integrated the inference model with ONNX Runtime.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://github.com/smAsifHossain/somnisignal">Code</a> <a href="https://smasifhossain.github.io/somnisignal/">Demo</a></span></td></tr></tbody></table></div>
   </section>
 </main>
+<script>
+(() => {
+  const sections = document.querySelectorAll("main section");
+  const navigation = document.querySelector("nav");
+  if (!navigation) return;
+  const setActive = (id) => {
+    for (const link of navigation.querySelectorAll("a")) {
+      if (link.hash === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  setActive(location.hash || "#profile");
+  addEventListener("hashchange", () => setActive(location.hash || "#profile"));
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.boundingClientRect.top > 80) {
+        entry.target.classList.add("enter");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, {threshold: 0.12});
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
+  }
+})();
+</script>
 </body>
 </html>
