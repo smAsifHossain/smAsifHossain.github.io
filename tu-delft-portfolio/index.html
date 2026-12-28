@@ -8,140 +8,171 @@
 <title>S M Asif Hossain | TU Delft Research Portfolio</title>
 <style>
 :root {
-  color-scheme: dark;
-  --night: #0a101e;
-  --panel: #111b2d;
-  --surface: #152238;
-  --line: #293b55;
-  --ink: #f1f6ff;
-  --muted: #abbad0;
-  --cyan: #85e9f5;
-  --display: "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+  --paper: #f8f6f1;
+  --ink: #222622;
+  --muted: #535b55;
+  --rule: #d6d4ca;
+  --accent: #8e3825;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
-body { margin: 0; background: var(--night); color: var(--ink); font: 1rem/1.62 var(--display); }
-a { color: var(--cyan); text-underline-offset: .22em; }
-a:hover { text-decoration-thickness: .15em; }
-a:focus-visible, .table-wrap:focus-visible { outline: .15rem solid var(--cyan); outline-offset: .15rem; }
-.wrap { width: min(100% - 3rem, 69rem); margin-inline: auto; }
-.skip { position: absolute; z-index: 10; top: .7rem; left: .7rem; padding: .6rem .9rem; background: var(--panel); transform: translateY(-175%); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: .13em; }
+a:focus-visible, .table-wrap:focus-visible { outline: .15rem solid var(--accent); outline-offset: .18rem; }
+.wrap { width: min(100% - 4rem, 70rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 10; top: .6rem; left: .6rem; padding: .6rem .9rem; background: var(--paper); transform: translateY(-175%); }
 .skip:focus { transform: none; }
-.hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
-.hero::before {
-  position: absolute; content: ""; z-index: -1; inset: 0;
-  background:
-    radial-gradient(ellipse at 78% 27%, #236abba0, transparent 45%),
-    radial-gradient(ellipse at 89% 84%, #6150b36b, transparent 42%),
-    linear-gradient(105deg, #0d172b, #0c1528 65%, #111d35);
-}
+
 .hero-inner {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr);
-  align-items: center; gap: 3rem; min-height: 23rem; padding-block: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-top: .24rem solid var(--accent);
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.6rem, 4vw, 2.9rem);
+  margin-top: clamp(1.3rem, 4vw, 2.5rem);
 }
 .hero h1 {
-  margin: 0; max-width: 13ch;
-  font: 720 clamp(2.75rem, 6vw, 6rem)/.99 var(--display); letter-spacing: -.065em;
+  margin: 0;
+  font: 400 clamp(2.5rem, 5.9vw, 5.15rem)/1.02 var(--serif);
+  letter-spacing: -.049em;
 }
-.hero p { margin: 1rem 0 0; color: #d6e6fc; max-width: 48ch; font-size: clamp(1rem, 2.4vw, 1.24rem); }
-.system-map {
-  position: relative; isolation: isolate; display: grid; justify-items: center;
-  align-content: center; gap: 1.45rem; min-height: 15rem; margin: 0; padding: 1.35rem .85rem;
-  border: 1px solid #688cb754; border-radius: 1.35rem; overflow: hidden;
-  background:
-    linear-gradient(90deg, #a0c4ff12 1px, transparent 1px),
-    linear-gradient(#a0c4ff12 1px, transparent 1px), #101c30b0;
-  background-size: 1.45rem 1.45rem;
+.hero-context {
+  padding-left: clamp(1.1rem, 3vw, 2rem);
+  border-left: 1px solid var(--rule);
 }
-.system-map::before {
-  content: ""; position: absolute; z-index: -1; inset: 9% 12%; border-radius: 50%;
-  background: radial-gradient(ellipse, #5ddaf73b, transparent 69%);
+.hero-label { margin: 0 0 .4rem; color: var(--accent); font-size: .86rem; font-weight: 650; }
+.hero-project { margin: 0; max-width: 30ch; font: 400 clamp(1.16rem, 2.2vw, 1.55rem)/1.22 var(--serif); }
+
+.nav-shell { position: sticky; z-index: 4; top: 0; background: var(--paper); }
+nav {
+  display: flex;
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  overflow-x: auto;
+  padding-inline: .2rem;
+  border-block: 1px solid var(--rule);
+  scrollbar-width: thin;
 }
-.map-inputs {
-  display: flex; justify-content: center; flex-wrap: wrap; gap: .48rem; width: 100%;
+nav a {
+  flex: 0 0 auto;
+  padding-block: .85rem .72rem;
+  border-bottom: .15rem solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
 }
-.map-input, .map-output {
-  border: 1px solid #73a7ca7f; border-radius: .55rem; padding: .38rem .58rem;
-  color: #e0ecff; background: #142541; font-size: .88rem; line-height: 1.4;
+nav a:hover, nav a[aria-current="location"] { color: var(--accent); border-bottom-color: var(--accent); }
+nav a:focus-visible { outline-offset: -.15rem; }
+
+main { padding-bottom: 3rem; }
+section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3.7rem);
+  padding-block: clamp(1.8rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--rule);
 }
-.map-output { position: relative; z-index: 1; padding: .6rem .85rem; border-color: #78e9f3; color: #b9f7ff; background: #102e41; font-weight: 650; }
-.map-lines { position: absolute; z-index: 0; width: 56%; height: 1.2rem; top: 50%; border: solid #72ddeb88; border-width: 0 1px 1px; }
-.map-lines::after { content: ""; position: absolute; height: 1.05rem; top: 100%; left: 50%; width: 1px; background: #72ddeb88; }
-.nav-shell {
-  position: sticky; z-index: 4; top: 0; border-bottom: 1px solid var(--line);
-  background: #0b1424ef; backdrop-filter: blur(14px);
+section > * { grid-column: 2; min-width: 0; }
+section > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font: 400 clamp(1.55rem, 2.5vw, 2.25rem)/1.07 var(--serif);
+  letter-spacing: -.03em;
 }
-nav { display: flex; gap: .4rem; overflow-x: auto; padding: .7rem 0; scrollbar-width: thin; }
-nav a { flex: 0 0 auto; padding: .4rem .72rem; border-radius: .44rem; color: #d9e6f8; text-decoration: none; font-size: .93rem; }
-nav a:hover, nav a[aria-current="location"] { color: var(--cyan); background: #183047; }
-main { padding-block: .25rem 3.5rem; }
-section { padding-block: 2.3rem; border-bottom: 1px solid var(--line); }
-section:last-child { border: 0; }
-h2 { margin: 0 0 1rem; font: 670 clamp(1.6rem, 3.5vw, 2.2rem)/1.12 var(--display); letter-spacing: -.04em; }
-main p { max-width: 74ch; margin: 0 0 .82rem; color: #d2def0; }
-main p:last-child { margin-bottom: 0; }
-dl { display: grid; grid-template-columns: 1.45fr 1fr; gap: .65rem; margin: 0; }
-.profile-item { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--panel); }
-dt { color: var(--cyan); font-size: .9rem; font-weight: 660; }
-dd { margin: .15rem 0 0; color: #e8f1ff; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: .76rem .92rem; text-align: left; vertical-align: top; }
-thead th { background: var(--surface); color: #d2e4fe; font-size: .93rem; }
-thead th:first-child { width: 29%; }
-thead th:last-child { width: 19%; }
-tbody th { font-weight: 660; }
-tbody td { color: #d1def0; }
-tbody th, tbody td { border-top: 1px solid var(--line); }
-tbody tr:nth-child(even) { background: #0e182a; }
-tbody tr:hover { background: #16273a; }
-.publication-status { display: block; margin-top: .28rem; color: #a9c7e8; font-size: .86rem; font-weight: 500; line-height: 1.4; }
-.evidence { display: flex; flex-wrap: wrap; gap: .42rem; }
-.evidence a {
-  display: inline-block; padding: .12rem .48rem; border: 1px solid #71bccc57;
-  border-radius: .38rem; color: #9aeaf5; font-weight: 650; font-size: .9rem;
+section:last-child { border-bottom: 0; }
+main p { margin: 0; max-width: 71ch; }
+main p + p { margin-top: 1rem; }
+#motivation p { font: 400 clamp(1.06rem, 1.75vw, 1.22rem)/1.55 var(--serif); }
+dl { margin: 0; }
+.profile-item {
+  display: grid;
+  grid-template-columns: minmax(8.2rem, 1fr) minmax(0, 3fr);
+  gap: 1rem;
+  padding-block: .58rem;
+  border-bottom: 1px solid var(--rule);
 }
-.evidence a:hover { background: #1b3c50; }
+.profile-item:first-child { padding-top: 0; }
+.profile-item:last-child { padding-bottom: 0; border: 0; }
+dt { color: var(--muted); font-weight: 650; font-size: .89rem; }
+dd { margin: 0; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { padding: .92rem 1.1rem .92rem 0; text-align: left; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th {
+  padding-top: 0;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+thead th:first-child { width: 32%; }
+thead th:last-child { width: 16%; }
+tbody th, tbody td { border-bottom: 1px solid var(--rule); }
+tbody tr:last-child > * { border: 0; }
+tbody th { font-weight: 650; }
+#work tbody th { font: 600 1.14rem/1.24 var(--serif); }
+.publication-status {
+  display: block;
+  margin-top: .35rem;
+  color: var(--muted);
+  font: 400 .82rem/1.35 var(--sans);
+}
+.publication-status.accepted { color: var(--accent); font-weight: 650; }
+.evidence { display: flex; flex-wrap: wrap; gap: .15rem .8rem; }
+.evidence a { font-size: .88rem; font-weight: 650; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .hero-copy { animation: enter .66s ease-out both; }
-  .system-map { animation: enter .75s .06s ease-out both; }
-  .system-map::before { animation: illuminate 2s .3s ease-out both; }
-  section.enter { animation: enter .46s ease-out both; }
-  .evidence a, nav a, tbody tr { transition: background-color .18s ease, color .18s ease; }
-  @keyframes enter { from { opacity: .32; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes illuminate { from { opacity: .2; transform: scale(.84); } to { opacity: 1; transform: scale(1); } }
+  .hero-inner > * { animation: settle .36s ease-out; }
+  nav a { transition: border-color .18s ease, color .18s ease; }
+  @keyframes settle { from { opacity: .65; transform: translateY(.2rem); } to { opacity: 1; transform: none; } }
 }
-@media (max-width: 48rem) {
-  .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; padding-block: 2.2rem; }
-  .hero h1 { max-width: none; }
-  .system-map { min-height: 9.5rem; gap: 1.35rem; }
+@media (max-width: 49rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  section { display: block; }
+  section > h2 { margin-bottom: 1.15rem; }
 }
 @media (max-width: 39rem) {
-  .wrap { width: calc(100% - 2rem); }
-  section { padding-block: 1.7rem; }
-  dl { grid-template-columns: 1fr; }
-  .table-wrap { border: 0; overflow: visible; background: transparent; }
+  .hero-inner { display: block; }
+  .hero-context { margin-top: 1rem; padding-left: 0; border-left: 0; }
+  .hero-project { max-width: none; }
+  .table-wrap { overflow: visible; }
   table, tbody, tr, th, td { display: block; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  tbody tr { margin-bottom: .6rem; border: 1px solid var(--line); border-radius: .58rem; overflow: hidden; background: var(--panel); }
-  tbody tr:last-child { margin-bottom: 0; }
-  tbody th { background: var(--surface); border: 0; }
-  tbody td { border: 0; padding-top: .55rem; }
-  tbody td:last-child { padding-top: .12rem; }
+  tbody tr { padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+  tbody tr:first-child { padding-top: 0; }
+  tbody tr:last-child { padding-bottom: 0; border: 0; }
+  tbody th, tbody td { border: 0; padding: 0; }
+  tbody td { margin-top: .32rem; }
+}
+@media (max-width: 25rem) {
+  .profile-item { grid-template-columns: 1fr; gap: .1rem; }
 }
 @media print {
-  :root { color-scheme: light; --ink: #172339; --muted: #37445a; --line: #c4cedb; --panel: #fff; --surface: #edf2f7; --cyan: #164472; }
-  body { color: var(--ink); background: white; }
-  .hero-inner { display: block; min-height: 0; padding: .8rem 0; }
-  .hero h1 { font-size: 2.5rem; }
-  .hero p, main p, dd, tbody td, thead th, .publication-status { color: var(--ink); }
-  .hero::before, .nav-shell, .system-map, .skip { display: none; }
-  section { padding-block: .8rem; animation: none; }
-  tbody tr:nth-child(even) { background: white; }
-  .evidence a { color: var(--cyan); }
-  th, td { padding: .35rem; }
-  tr { break-inside: avoid; }
+  :root { --paper: #fff; --accent: #443027; }
+  body { font-size: .88rem; }
+  .wrap { width: 100%; }
+  .hero-inner { margin-top: 0; padding: .85rem 0 1.2rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-inner > * { animation: none; }
+  .nav-shell, .skip { display: none; }
+  section { display: block; padding-block: .85rem; }
+  section > h2 { margin-bottom: .65rem; font-size: 1.6rem; }
+  .table-wrap { overflow: visible; }
+  table { display: table; }
+  thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+  tbody { display: table-row-group; }
+  tr { display: table-row; break-inside: avoid; }
+  th, td { display: table-cell; padding: .35rem .6rem .35rem 0; }
 }
 </style>
 </head>
@@ -149,17 +180,11 @@ tbody tr:hover { background: #16273a; }
 <a class="skip" href="#profile">Skip to portfolio</a>
 <header class="hero">
   <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <h1>S M Asif Hossain</h1>
-      <p>TU Delft PhD application<br>Multi-Agent Systems for Human-Building Coordination</p>
+    <h1>S M Asif Hossain</h1>
+    <div class="hero-context">
+      <p class="hero-label">TU Delft PhD application</p>
+      <p class="hero-project">Multi-Agent Systems for Human-Building Coordination</p>
     </div>
-    <figure class="system-map" aria-hidden="true">
-      <div class="map-inputs">
-        <span class="map-input">Air quality</span><span class="map-input">Occupancy</span><span class="map-input">Energy</span>
-      </div>
-      <span class="map-lines"></span>
-      <span class="map-output">Shared building decisions</span>
-    </figure>
   </div>
 </header>
 <div class="nav-shell">
@@ -204,7 +229,7 @@ tbody tr:hover { background: #16273a; }
   <section id="work">
     <h2>Selected work and code</h2>
     <div class="table-wrap" role="region" aria-label="Selected work and code" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project or publication</th><th role="columnheader" scope="col">Individual contribution</th><th role="columnheader" scope="col">Work and code</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Multi-Agent LLM Defense Pipeline</th><td role="cell" data-label="Individual contribution">I helped define each agent’s review role and evaluate both pipeline designs against a baseline.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2509.14285v4">Paper</a></span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Prompt Injection That Survives Recovery in LLM Agents<small class="publication-status">Accepted at AAAI 2027 Workshop</small></th><td role="cell" data-label="Individual contribution">I co-developed tests for agent recovery and an audit that checks which unintended changes remain after recovery.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2612.31782">Paper</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Prompt Injection That Survives Recovery in LLM Agents<small class="publication-status accepted">Accepted at AAAI 2027 Workshop</small></th><td role="cell" data-label="Individual contribution">I co-developed tests for agent recovery and an audit that checks which unintended changes remain after recovery.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2612.31782">Paper</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">NetInjectBench<small class="publication-status">Benchmark for tool-using language agents in network operations</small></th><td role="cell" data-label="Individual contribution">I co-authored a benchmark that evaluates whether agents used in network operations honor approval requirements and still complete legitimate tasks.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=ZsVpCcwAAAAJ&amp;citation_for_view=ZsVpCcwAAAAJ:TQgYirikUcIC">Google Scholar</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">Cumulative Consent Ledger</th><td role="cell" data-label="Individual contribution">I co-designed the workflow that brings together the user’s instruction, the proposed action, and the relevant steps for approval.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2611.28454">Paper</a></span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">CAPTURE</th><td role="cell" data-label="Individual contribution">I co-developed a memory system that tracks changes in user preferences and asks for clarification when new information conflicts with what the agent remembers.</td><td role="cell" data-label="Work and code"><span class="evidence"><a href="https://arxiv.org/abs/2609.02265">Paper</a></span></td></tr>
@@ -215,7 +240,6 @@ tbody tr:hover { background: #16273a; }
 </main>
 <script>
 (() => {
-  const sections = document.querySelectorAll("main section");
   const navigation = document.querySelector("nav");
   if (!navigation) return;
   const setActive = (id) => {
@@ -226,18 +250,6 @@ tbody tr:hover { background: #16273a; }
   };
   setActive(location.hash || "#profile");
   addEventListener("hashchange", () => setActive(location.hash || "#profile"));
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.boundingClientRect.top > 80) {
-        entry.target.classList.add("enter");
-        observer.unobserve(entry.target);
-      }
-    }
-  }, {threshold: 0.12});
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
-  }
 })();
 </script>
 </body>
